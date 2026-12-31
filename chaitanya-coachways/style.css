@@ -1,0 +1,123 @@
+/*
+Theme Name:   Chaitanya Coachways
+Theme URI:    https://chaitanyacoachways.ca/
+Author:       Promo Web Designs
+Author URI:   https://promowebdesigns.com/
+Description:  Elementor-friendly WordPress theme for Chaitanya Coachways Inc. — charter bus, shuttle and tour operator in Calgary, Alberta. Built from the approved H1 mockup. Ships native header/footer/archive templates that Elementor Pro Theme Builder can override per location, with the full design-token system exposed as CSS custom properties and mirrored into Elementor Global Colors and Fonts.
+Version:      1.2.5
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License:      GNU General Public License v2 or later
+License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  chaitanya-coachways
+Tags:         elementor, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, blog, business
+*/
+
+/*
+  The design system lives in assets/css/style.css — a single token-driven stylesheet
+  shared with the static build, enqueued as 'cc-style'. This file exists for the
+  WordPress theme header and for small overrides that only apply inside WordPress.
+  Keep brand changes in the tokens at the top of assets/css/style.css so the static
+  build and the theme never drift apart.
+*/
+
+/* --- WordPress core classes the static build never needed --- */
+.alignnone{margin:1.5rem 0}
+.aligncenter{display:block;margin:1.5rem auto}
+.alignleft{float:left;margin:.4rem 1.5rem 1rem 0}
+.alignright{float:right;margin:.4rem 0 1rem 1.5rem}
+.wp-caption{max-width:100%}
+.wp-caption-text{font-size:var(--fs-sm);color:var(--cc-muted);margin-top:.5rem}
+.screen-reader-text{
+  border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;width:1px;
+  margin:-1px;overflow:hidden;padding:0;position:absolute;word-wrap:normal!important;
+}
+.screen-reader-text:focus{
+  background:var(--cc-cream);clip:auto;clip-path:none;color:var(--cc-ink);
+  display:block;font-size:1rem;height:auto;left:5px;line-height:normal;padding:1rem 1.5rem;
+  text-decoration:none;top:5px;width:auto;z-index:100000;border-radius:var(--r-sm);
+}
+.sticky .cc-post-card{outline:2px solid var(--cc-amber)}
+.bypostauthor > .cc-comment__body{border-left:2px solid var(--cc-amber)}
+
+/* Admin bar must not hide behind the fixed header */
+body.admin-bar .cc-header{top:32px}
+@media screen and (max-width:782px){body.admin-bar .cc-header{top:46px}}
+
+/* ==========================================================================
+   WordPress markup bridge
+   The design CSS in assets/css/style.css was written against hand-authored
+   markup. WordPress core functions emit a slightly different shape for the
+   same components; these rules map one onto the other so the design file
+   stays untouched and shared with the static build.
+   ========================================================================== */
+
+/* --- the_posts_pagination() wraps links in .nav-links --- */
+.cc-pagination .nav-links{display:contents}
+.cc-pagination .page-numbers.current{
+  background:var(--cc-ink);color:var(--cc-cream);border-color:var(--cc-ink);
+}
+.cc-pagination .page-numbers.dots{border-color:transparent}
+
+/* --- wp_nav_menu() in the footer legal row: restore the middot separator --- */
+.cc-footer__legal a + a::before{content:"·";margin:0 .5rem;opacity:.5}
+
+/* --- wp_nav_menu() footer lists already carry .cc-footer__list; strip the
+       default list affordances core adds --- */
+.cc-footer__list{list-style:none;margin:0;padding:0}
+
+/* --- Gutenberg blocks inside .cc-prose --- */
+.cc-prose .wp-block-image{margin:2rem 0}
+.cc-prose .wp-block-image img{border-radius:var(--r-md)}
+.cc-prose .wp-block-quote{
+  border-left:3px solid var(--cc-amber);padding-left:1.5rem;margin:2rem 0;font-style:italic;
+}
+.cc-prose .wp-block-pullquote{border-top:1px solid var(--cc-line);border-bottom:1px solid var(--cc-line)}
+.cc-prose .wp-block-button__link{
+  background:var(--cc-amber);color:var(--cc-ink);border-radius:var(--r-pill);
+  padding:.9rem 1.6rem;font-weight:600;
+}
+.cc-prose .wp-block-table{overflow-x:auto;display:block}
+.cc-prose .wp-block-separator{border:0;border-top:1px solid var(--cc-line);margin:2.5rem 0}
+
+/* --- Post card: the_post_thumbnail() needs the same cover behaviour the
+       hand-written <img> had --- */
+.cc-post__media img{display:block}
+.cc-post--wide .cc-post__media img{height:100%}
+
+/* --- Comments --- */
+.cc-comments{max-width:72ch;margin-inline:auto}
+.cc-comments__list{list-style:none;margin:0;padding:0;display:grid;gap:2rem}
+.cc-comments__list .children{list-style:none;margin:1.5rem 0 0 1.5rem;padding-left:1.5rem;border-left:1px solid var(--cc-line);display:grid;gap:1.5rem}
+.cc-comment__body{background:var(--cc-white);border:1px solid rgba(26,26,22,.07);border-radius:var(--r-md);padding:1.5rem}
+.cc-comment__meta{font-size:var(--fs-xs);color:var(--cc-muted);margin-bottom:.75rem}
+.cc-comment__meta strong{color:var(--cc-ink)}
+.comment-form{display:grid;gap:1rem;margin-top:2.5rem}
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"],
+.comment-form textarea{
+  width:100%;background:var(--cc-white);border:1.5px solid var(--cc-line);
+  border-radius:var(--r-sm);padding:.9rem 1rem;font:inherit;color:var(--cc-ink);
+}
+.comment-form textarea{min-height:160px;resize:vertical}
+.comment-form .submit{
+  justify-self:start;background:var(--cc-amber);color:var(--cc-ink);border:0;cursor:pointer;
+  border-radius:var(--r-pill);padding:.9rem 1.75rem;font-weight:600;font:inherit;
+}
+
+/* --- Search form --- */
+.cc-searchform{display:flex;gap:.6rem;max-width:480px}
+.cc-searchform input[type="search"]{
+  flex:1;background:var(--cc-white);border:1.5px solid var(--cc-line);
+  border-radius:var(--r-pill);padding:.85rem 1.25rem;font:inherit;color:var(--cc-ink);
+}
+.cc-searchform button{
+  background:var(--cc-ink);color:var(--cc-cream);border:0;cursor:pointer;
+  border-radius:var(--r-pill);padding:.85rem 1.5rem;font-weight:600;font:inherit;
+}
+
+/* --- A custom logo replaces the SVG lockup --- */
+.cc-logo__img{max-height:66px;width:auto;display:block}
+@media (max-width:767px){.cc-logo__img{max-height:50px}}

@@ -1,0 +1,9 @@
+{
+  "steps": [
+    { "step": "activateTheme", "themeFolderName": "chaitanya-coachways" },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/admin.php'; wp_set_current_user( 1 ); foreach ( array( 'hello-world' => 'post', 'sample-page' => 'page' ) as $slug => $type ) { $p = get_page_by_path( $slug, OBJECT, $type ); if ( $p ) { wp_delete_post( $p->ID, true ); } } cc_auto_install(); flush_rewrite_rules( false );"
+    }
+  ]
+}

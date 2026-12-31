@@ -1,0 +1,9 @@
+# Built upload file and old photos stay on this computer
+*.zip
+replaced-mockup-photos/
+.site-new/
+.vercel/
+node_modules/
+.env*
+Thumbs.db
+desktop.ini
